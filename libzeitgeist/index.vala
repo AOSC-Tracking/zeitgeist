@@ -190,22 +190,12 @@ public class Index : QueuedProxyWrapper
         yield wait_for_proxy ();
 
         Variant result;
-        Variant relevancies_variant;
         uint matches;
 
         yield proxy.search_with_relevancies (query, time_range.to_variant (),
             Events.to_variant (event_templates_cp), storage_state, offset,
-            num_events, result_type, cancellable, out relevancies_variant,
-            out result, out matches);
-
-        relevancies = new double[relevancies_variant.n_children ()];
-        VariantIter iter = relevancies_variant.iterator ();
-        for (int i = 0; i < iter.n_children (); ++i)
-        {
-            double relevancy;
-            iter.next ("d", out relevancy);
-            relevancies[i] = relevancy;
-        }
+            num_events, result_type, cancellable, out result,
+            out relevancies, out matches);
 
         return new SimpleResultSet.with_num_matches (
             Events.from_variant (result), matches);
