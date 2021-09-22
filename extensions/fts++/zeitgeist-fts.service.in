@@ -5,3 +5,4 @@ Description=Zeitgeist full-text search indexer
 Type=dbus
 BusName=org.gnome.zeitgeist.SimpleIndexer
 ExecStart=@pkglibexecdir@/zeitgeist-fts
+Slice=session.slice
