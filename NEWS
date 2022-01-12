@@ -1,3 +1,16 @@
+2022-01-12: Zeitgeist 1.0.4 "Iron"
+---------------------------------------------------------------
+
+Overall:
+ - Fix compile error with new vala
+ - Move systemd services to session slice
+ - Add PartOf=graphical-session.target to all systemd units
+
+Libzeitgeist:
+ - Ensure releated data is removed when deleting events
+ - Fix search_with_relevancies to call proxy with correct arguments
+
+
 2020-10-15: Zeitgeist 1.0.3 "Ruby"
 ---------------------------------------------------------------
 
