@@ -150,17 +150,22 @@ void events_received (Zeitgeist.Log log,
                         debug ("Column " + column_names[i]);
                     }
 
+#if VALA_0_40
+                    uint32 val = (uint32) ulong.parse (values[i]);
+#else
+                    uint32 val = (uint32) values[i].to_ulong ();
+#endif
                     if (i == 0) {
-                        text_ids.add (uint.parse (values[i]));
+                        text_ids.add (val);
                     }
                     else if (i == 1) {
-                        storage_ids.add (uint.parse (values[i]));
+                        storage_ids.add (val);
                     }
                     else if (i >= 2 && i <= 6) {
-                        uri_ids.add (uint.parse (values[i]));
+                        uri_ids.add (val);
                     }
                     else if (i == 7) {
-                        payload_ids.add (uint.parse (values[i]));
+                        payload_ids.add (val);
                     }
                 }
 
