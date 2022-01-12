@@ -23,7 +23,7 @@ LT_PREREQ([2.2.6])
 LT_INIT([disable-static])
 PKG_PROG_PKG_CONFIG([0.21])
 
-AM_PROG_VALAC([0.22.0])
+AM_PROG_VALAC([0.32.1])
 AS_IF([test -z "$VALAC"], [AC_MSG_ERROR(["No Vala compiler found."])])
 
 AM_SILENT_RULES([yes])
