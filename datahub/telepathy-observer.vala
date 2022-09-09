@@ -96,8 +96,7 @@ public class TelepathyObserver : DataProvider
                               ZG.ACCESS_EVENT,
                               "",
                               actor,
-                              null,
-                              obj_path);
+                              null, null);
 
     /*
      * Whether user initiated the chat or not
@@ -217,8 +216,7 @@ public class TelepathyObserver : DataProvider
                               ZG.ACCESS_EVENT,
                               ZG.USER_ACTIVITY,
                               actor,
-                              null,
-                              obj_path);
+                              null, null);
     if (!channel.requested)
       event_template.manifestation = ZG.WORLD_ACTIVITY;
     /*
