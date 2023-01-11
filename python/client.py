@@ -1097,7 +1097,7 @@ class ZeitgeistClient(object):
 		if callable(normal_reply_handler):
 			normal_reply_handler(normal_reply_data)
 
-_FIND_EVENTS_FOR_TEMPLATES_ARGS = inspect.getargspec(
-	ZeitgeistClient.find_events_for_templates)[0]
+_FIND_EVENTS_FOR_TEMPLATES_ARGS = inspect.getfullargspec(
+	ZeitgeistClient.find_events_for_templates).args
 
 # vim:noexpandtab:ts=4:sw=4
